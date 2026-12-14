@@ -166,6 +166,49 @@
   }
   .share-thumb { width: 50px; height: 50px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
 
+  .cover-picker {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #e5e7eb;
+  }
+  .cover-picker-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .cover-thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .cover-thumb-btn {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 0;
+    background: #f3f4f6;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .cover-thumb-btn:hover { transform: translateY(-1px); border-color: #93c5fd; }
+  .cover-thumb-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .cover-thumb-btn img { width: 100%; aspect-ratio: 900 / 383; object-fit: cover; display: block; }
+  .cover-thumb-btn span {
+    display: block;
+    font-size: 10.5px;
+    line-height: 1.3;
+    padding: 4px 3px;
+    color: #374151;
+    background: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cover-thumb-btn.active span { color: var(--accent); font-weight: 700; }
+  body.view-mobile .cover-thumbs { grid-template-columns: repeat(3, 1fr); }
+
   /* Main WeChat Article Paper */
   .article-shell {
     max-width: var(--article-max);
@@ -201,6 +244,7 @@
     .article-shell { padding: 22px 16px 34px; border-radius: 10px; }
     .wechat-cards-panel { padding: 12px 14px; }
     .panel-grid, .img-grid-2, .img-grid-3, .roadmap-grid { grid-template-columns: 1fr; }
+    .cover-thumbs { grid-template-columns: repeat(3, 1fr); }
     .kpi-strip { grid-template-columns: repeat(2, 1fr); }
     .article-title { font-size: 20px; }
   }
@@ -572,7 +616,7 @@
       <div class="panel-grid" id="cardsGrid">
         <div class="feed-card">
           <div class="feed-card-cover">
-            <img src="assets/images/cover_wechat_900x383.png" alt="微信公众号头条封面 900x383" />
+            <img id="feedCoverImg" src="assets/images/covers/cover_1_cartwheel.png" alt="微信公众号头条封面 900x383" />
           </div>
           <div class="feed-card-body">
             <div class="feed-card-title" id="feedTitle"></div>
@@ -585,12 +629,41 @@
             <div class="share-title" id="shareTitle"></div>
             <div class="share-row">
               <div class="share-desc">不改参数、不靠外置力传感器，仅凭交互上下文在线自适应未知负载与滑地：浙大、TeleAI、伽马智能等开源 ECHO。</div>
-              <img class="share-thumb" src="assets/images/cover_wechat_900x383.png" alt="缩略图" />
+              <img id="shareThumbImg" class="share-thumb" src="assets/images/covers/cover_1_cartwheel.png" alt="缩略图" />
             </div>
           </div>
           <div style="font-size: 11.5px; color: #6b7280; margin-top: 10px; line-height: 1.55;">
             ✅ 全部 16 组动图已压至 <b>&lt; 8 MB</b>（微信上限 10 MB）并完成静音与穿帮帧切除，点击顶部 <b>“微信实传 GIF 检验”</b> 可逐帧检查上传画质。
           </div>
+        </div>
+      </div>
+      <div class="cover-picker" id="coverPicker">
+        <div class="cover-picker-label">🎨 6 款 900×383 候选封面（点击实时切换上方头条与朋友圈预览）：</div>
+        <div class="cover-thumbs">
+          <button class="cover-thumb-btn active" onclick="setCover('assets/images/covers/cover_1_cartwheel.png', this)">
+            <img src="assets/images/covers/cover_1_cartwheel.png" alt="候选1 空中侧手翻" />
+            <span>① 腾空侧手翻</span>
+          </button>
+          <button class="cover-thumb-btn" onclick="setCover('assets/images/covers/cover_2_platform_backflip.png', this)">
+            <img src="assets/images/covers/cover_2_platform_backflip.png" alt="候选2 人机双飞后空翻" />
+            <span>② 人机高台后空翻</span>
+          </button>
+          <button class="cover-thumb-btn" onclick="setCover('assets/images/covers/cover_3_basket_compare.png', this)">
+            <img src="assets/images/covers/cover_3_basket_compare.png" alt="候选3 挂篮自适应双拼" />
+            <span>③ 2kg 挂篮对比</span>
+          </button>
+          <button class="cover-thumb-btn" onclick="setCover('assets/images/covers/cover_4_10kg_single_leg.png', this)">
+            <img src="assets/images/covers/cover_4_10kg_single_leg.png" alt="候选4 10kg 满载单脚站" />
+            <span>④ 10kg 单脚平衡</span>
+          </button>
+          <button class="cover-thumb-btn" onclick="setCover('assets/images/covers/cover_5_2kg_wrist.png', this)">
+            <img src="assets/images/covers/cover_5_2kg_wrist.png" alt="候选5 2kg 腕负重插孔" />
+            <span>⑤ 2kg 腕部插孔</span>
+          </button>
+          <button class="cover-thumb-btn" onclick="setCover('assets/images/covers/cover_6_slippery_3col.png', this)">
+            <img src="assets/images/covers/cover_6_slippery_3col.png" alt="候选6 滑地三栏反差" />
+            <span>⑥ 滑地三栏对照</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1176,10 +1249,18 @@
   }
   function toggleCards() {
     const grid = document.getElementById("cardsGrid");
+    const picker = document.getElementById("coverPicker");
     const txt = document.getElementById("cardsToggleText");
     const hidden = grid.style.display === "none";
     grid.style.display = hidden ? "grid" : "none";
+    if (picker) picker.style.display = hidden ? "block" : "none";
     txt.textContent = hidden ? "收起 ▲" : "展开 ▼";
+  }
+  function setCover(src, btn) {
+    document.getElementById("feedCoverImg").src = src;
+    document.getElementById("shareThumbImg").src = src;
+    btn.parentElement.querySelectorAll(".cover-thumb-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
   }
   function switchLiveTab(which, btn) {
     document.getElementById("live-tpose").classList.toggle("active", which === "tpose");
